@@ -20,9 +20,13 @@
 
 **Smart Irrigation** uses an ESP32 to decide when to water cotton, maize, rice, soybean or wheat. The controller keeps working when Wi-Fi drops. A local Flask dashboard shows why the pump started or stopped, how much water remains and how long the tank could last.
 
-[![Smart Irrigation dashboard with simulated cotton readings, pump state, tank level and a 24-hour soil moisture chart](docs/images/dashboard-overview.png)](docs/gallery.md)
-
-<p align="center"><em>Dashboard preview with simulated readings. The dips and rises show a day of drying and watering.</em></p>
+<p align="center">
+  <a href="docs/images/smart-irrigation-prototype-enhanced.png">
+    <img src="docs/images/smart-irrigation-prototype-enhanced.png" width="100%" alt="Overhead view of the ESP32 irrigation prototype with two plants, soil and rain sensors, a flow meter, tubing and a water reservoir">
+  </a>
+  <br>
+  <em>Smart irrigation prototype · AI-enhanced photo</em> &nbsp; · &nbsp; <a href="docs/hardware.md#pin-reference">Wiring and pin map</a>
+</p>
 
 ## How it works
 
@@ -42,6 +46,10 @@
 </details>
 
 ## Try the dashboard
+
+[![Smart Irrigation dashboard with simulated cotton readings, pump state, tank level and a 24-hour soil moisture chart](docs/images/dashboard-overview.png)](docs/gallery.md)
+
+<p align="center"><em>Dashboard preview with simulated readings. The dips and rises show a day of drying and watering.</em></p>
 
 Use the included simulator to explore the dashboard without a board, pump or leaf model. Use **PowerShell** with Git and Python installed. If you already have a checkout, open its root and skip the first two commands. The demo uses a separate database and temporary credentials.
 
