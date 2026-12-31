@@ -2,6 +2,46 @@
 
 [Back to Smart Irrigation](../README.md) · [Hardware guide](hardware.md) · [Evaluation results](../README.md#model-results)
 
+[Telegram](#agrosmart-on-telegram) · [Plant Health](#plant-health) · [Dashboard](#explore-the-dashboard) · [Sensors](#controller-and-sensors)
+
+## Agrosmart on Telegram
+
+[Watch the Telegram walkthrough](images/telegram-walkthrough.gif) · [Open the bot](https://web.telegram.org/k/#@Agrosmart2_bot)
+
+These screenshots come from the project’s December 22, 2026 chat history. They show past readings and commands.
+
+### Status, tank and alerts
+
+The tank held **647 mL**, with **549 mL** above the cutoff. The bot estimated 3.7 days of water at the recent rate of use. The missing soil value led to a probe warning.
+
+![Agrosmart replies to status, tank and alerts, then requests confirmation for a ten-second run](images/telegram-status.jpg)
+
+![Telegram shortcut keyboard for field status, pump controls, weather and history](images/telegram-keyboard.jpg)
+
+### Command confirmation and timer
+
+The operator requested a ten-second run. The bot asked for confirmation within 30 seconds and reported the device’s acknowledgement. The timer ended with **0.00 L** on the flow counter. This log records pump state and duration, with no measured flow.
+
+| Request and acknowledgement | Timer completion |
+| :---: | :---: |
+| [![Manual run request and confirmation](images/telegram-confirmation.jpg)](images/telegram-confirmation.jpg) | [![Device acknowledgement and ten-second timer stop](images/telegram-timer.jpg)](images/telegram-timer.jpg) |
+
+## Plant Health
+
+[Watch the Plant Health walkthrough](images/plant-health-walkthrough.gif) · [Read the setup guide](../README.md#walkthroughs)
+
+### Telegram photo
+
+The bot predicted maize common rust at **93%** confidence. Rice was the active irrigation crop. The leaf model does not cover rice, so the bot warned that the result was unreliable for the selected crop.
+
+![Telegram leaf photo and prediction with the unsupported rice crop warning](images/telegram-leaf.jpg)
+
+### Dashboard scan
+
+For a separate run, the dashboard used the saved leaf image and a simulated maize profile. The local EfficientNetV2-B0 checkpoint predicted maize common rust at **94%** confidence. The score applies to this upload. No ground-truth label was available to verify it.
+
+![Plant Health showing the selected maize leaf, top prediction, alternatives and Recent Scans](images/plant-health-result.png)
+
 ## A low tank in the prototype
 
 The project report’s dashboard screenshot shows maize selected and the pump off. The tank still holds 31% of its capacity, but only **137 mL** is usable above the cutoff. That is below the controller’s 150 mL warning threshold.

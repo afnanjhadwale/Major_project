@@ -15,6 +15,7 @@
   <a href="docs/hardware.md">Build the controller</a> &nbsp; · &nbsp;
   <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp;
   <a href="#model-results">Model results</a> &nbsp; · &nbsp;
+  <a href="#walkthroughs">Walkthroughs</a> &nbsp; · &nbsp;
   <a href="docs/gallery.md">Gallery</a>
 </p>
 
@@ -123,10 +124,32 @@ $env:PORT = "8080"
 
 Use the LAN address printed at startup. Keep this HTTP service on a trusted private network. The server stores local history in `irrigation.db` by default. Credentials, databases and uploaded scans are excluded by [`.gitignore`](.gitignore).
 
-<details>
-<summary><strong>Plant Health, Telegram and weather</strong></summary>
+## Walkthroughs
+
+### Agrosmart on Telegram
+
+A field check starts with `/status`. In this recorded exchange, the soil reading is missing. The operator checks the water supply with `/tank` and uses `/alerts` to find the probe warning.
+
+[![Six-step Telegram walkthrough showing field readings, tank estimate, soil alert, a confirmed pump timer and a crop mismatch warning](docs/images/telegram-walkthrough.gif)](docs/gallery.md#agrosmart-on-telegram)
+
+<p align="center"><a href="docs/gallery.md#agrosmart-on-telegram">Read the screenshots</a> &nbsp; · &nbsp; <a href="https://web.telegram.org/k/#@Agrosmart2_bot">Open @Agrosmart2_bot</a></p>
+
+The bot responds only to authorized chat IDs while its server is running. The recording shows a completed ten-second timer with a flow reading of 0.00 L. The timer confirms the command ran, but the reading cannot establish how much water moved.
 
 ### Plant Health
+
+Select **Choose image**, upload a close-up of one leaf, then check the predicted class, confidence and alternatives. Select the entry under **Recent Scans** to reopen it.
+
+[![Plant Health walkthrough showing a maize leaf upload, model prediction, confidence score and saved scan](docs/images/plant-health-walkthrough.gif)](docs/gallery.md#plant-health)
+
+<p align="center"><a href="docs/images/plant-health-result.png">Open the full dashboard screenshot</a> &nbsp; · &nbsp; <a href="docs/gallery.md#plant-health">Compare the two scans</a></p>
+
+The dashboard ran the bundled model on a saved maize leaf image with simulated device readings. Its **94%** score is the model’s confidence for this photo. Treat the prediction as a screening aid.
+
+<details>
+<summary><strong>Set up Plant Health, Telegram and weather</strong></summary>
+
+### Leaf model setup
 
 Install the optional packages and point the loader directly at the checkpoint archive before starting the live server. This avoids an extra nested folder after extraction.
 
