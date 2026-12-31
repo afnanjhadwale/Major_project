@@ -1,0 +1,4 @@
+# Needed only for plant disease detection (CPU versions are fine). Large download (~200 MB).
+torch
+torchvision
+timm

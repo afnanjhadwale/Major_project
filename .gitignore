@@ -1,0 +1,45 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+secrets.h
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+
+# Dashboard state, uploads and logs
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/scans/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Keep the distributed archives, skip their extracted copies
+/models/*
+!/models/best_domain_adapted_model.pth.zip
+/pump_controller/data/*/
+*.bin
+*.elf
+*.map
+.pio/
+build/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

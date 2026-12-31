@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Irrigation</title>
+<style>
+:root{--bg:#0a1018;--side:#0c141d;--card:#111b27;--card2:#0e1721;--bd:#1b2a3a;--tx:#e7eef6;--mu:#7f90a5;--mu2:#566679;--ac:#10b981;--ac2:#0d3a2d;--bl:#38bdf8;--am:#f5a524;--rd:#f43f5e;--or:#fb923c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:inherit;text-decoration:none}.app{display:flex;min-height:100%}
+aside{width:236px;flex:none;background:var(--side);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;z-index:20}
+.logo{display:flex;gap:10px;align-items:center;padding:18px 16px 10px}.logo i{width:36px;height:36px;border-radius:10px;background:var(--ac);display:grid;place-items:center;color:#04281d}.logo b{display:block;font-size:15px}.logo small{color:var(--mu2);font-size:10px;letter-spacing:.08em}
+.grp{font-size:10px;letter-spacing:.14em;color:var(--mu2);padding:14px 18px 6px}
+.nav a{display:flex;align-items:center;gap:10px;margin:2px 10px;padding:9px 10px;border-radius:10px;color:var(--mu);font-size:13.5px;position:relative}
+.nav a:hover{background:#101c29;color:var(--tx)}.nav a.on{background:#0d2a24;color:#34d399;box-shadow:inset 0 0 0 1px #165a45}
+.nav .bd{margin-left:auto;background:#5a1a28;color:#fda4b4;border-radius:99px;font-size:11px;padding:0 7px}
+.ic{width:17px;height:17px;flex:none}.side-st{margin-top:auto;padding:14px 18px;border-top:1px solid var(--bd);font-size:12.5px;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rd);flex:none}.dot.ok{background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.main{flex:1;min-width:0}.top{display:flex;align-items:center;gap:12px;padding:18px 26px 6px}
+.top h1{font-size:20px;margin:0}.top .sub{color:var(--mu);font-size:12.5px}.pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:4px 12px;border-radius:99px;font-size:12px;border:1px solid var(--bd);background:#0f1a26;white-space:nowrap}.pill.blue{color:#7dd3fc;border-color:#1b4a6b;background:#0b2233}.pill.good{color:#6ee7b7;border-color:#165a45;background:#0b2a22}.pill.bad{color:#fda4af;border-color:#6b1f33;background:#2a0f18}
+#burger{display:none;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 10px}
+#page{padding:14px 26px 40px;display:grid;gap:14px;max-width:1280px}
+.g4{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.gm{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--bd);border-radius:14px;padding:16px;position:relative}
+.lab{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.12em;color:var(--mu);margin-bottom:10px}.lab .ic{color:var(--mu2)}
+.num{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1.1}.num .u{font-size:15px;color:var(--mu);font-weight:500;margin-left:3px}.sub{color:var(--mu);font-size:12px;margin-top:6px}
+.more{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em;color:#34d399}
+.bar{position:relative;height:8px;border-radius:6px;background:#16222f;margin-top:12px}.bar>i{display:block;height:100%;border-radius:6px;background:var(--ac);width:0}.bar.bl>i{background:var(--bl)}
+.bar>b{position:absolute;top:-4px;width:2px;height:16px;background:var(--am);border-radius:2px}
+button,select,input[type=text],input[type=number],input[type=time]{font:inherit;color:var(--tx);background:#0d1722;border:1px solid var(--bd);border-radius:9px;padding:8px 12px}
+button{cursor:pointer}button:hover{filter:brightness(1.15)}button.pri{background:var(--ac);border-color:var(--ac);color:#03271c;font-weight:600}button.dan{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:600}button.gh{background:#0d1722}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}.sp{height:10px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;background:#142130;border:1px solid var(--bd);color:var(--mu)}
+.chip.g{background:#0b2a22;color:#6ee7b7;border-color:#165a45}.chip.r{background:#2a0f18;color:#fda4af;border-color:#6b1f33}.chip.a{background:#2b2108;color:#fcd34d;border-color:#6b5316}.chip.b{background:#0b2233;color:#7dd3fc;border-color:#1b4a6b}
+.tile{background:#0d1722;border:1px solid var(--bd);border-radius:11px;padding:12px}.tile .k{font-size:10px;letter-spacing:.12em;color:var(--mu2)}.tile .v{font-family:var(--mono);font-size:19px;margin-top:4px}
+canvas{width:100%;height:240px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border-radius:99px;padding:5px 14px;font-size:13px;background:#0d1722}.tab.on{background:var(--ac);border-color:var(--ac);color:#03271c;font-weight:600}
+.ring{width:190px;height:190px;border-radius:50%;margin:10px auto;display:grid;place-items:center;border:2px solid #1b2a3a;position:relative}.ring>div{width:130px;height:130px;border-radius:50%;background:#0d1722;border:1px solid var(--bd);display:grid;place-items:center;font-family:var(--mono);font-size:30px}
+.ring.on{border-color:var(--ac);box-shadow:0 0 30px #10b98155}.ring.on>div{color:#34d399}
+.list>div{display:flex;gap:10px;align-items:center;padding:9px 11px;background:#0d1722;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;font-size:13px}.list .t{margin-left:auto;color:var(--mu);font-size:12px}
+.al{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--bd);border-radius:10px;background:#0d1722;margin-bottom:8px;font-size:13px}
+.tankg{width:130px;height:230px;border:2px solid #25384c;border-radius:18px;position:relative;overflow:hidden;background:#0b141d;margin:0 auto}.tankg i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2aa9d8,#1d6f93);transition:height .6s}
+.sw{position:relative;width:38px;height:22px;flex:none}.sw input{display:none}.sw span{position:absolute;inset:0;background:#26384a;border-radius:99px;cursor:pointer;transition:.2s}.sw span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--ac)}.sw input:checked+span:before{transform:translateX(16px)}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days label{cursor:pointer}.days input{display:none}.days span{display:inline-block;padding:5px 10px;border-radius:99px;border:1px solid var(--bd);background:#0d1722;font-size:12px;color:var(--mu)}.days input:checked+span{background:#0b2a22;color:#6ee7b7;border-color:#165a45}
+pre{background:#080e15;border:1px solid var(--bd);border-radius:10px;padding:12px;overflow:auto;font:12px/1.5 var(--mono);color:#a7f3d0;margin:0;max-height:340px}
+code{font-family:var(--mono);background:#0d1722;padding:2px 6px;border-radius:6px;color:#a7f3d0}
+.note{border:1px solid #6b5316;background:#2b2108;color:#fcd34d;border-radius:10px;padding:10px 12px;font-size:12.5px}.note.i{border-color:#1b4a6b;background:#0b2233;color:#7dd3fc}
+#toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50}.toast{background:#0f1c2a;border:1px solid var(--bd);border-left:3px solid var(--ac);padding:10px 14px;border-radius:10px;font-size:13px;max-width:320px}.toast.e{border-left-color:var(--rd)}
+#login{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;z-index:99}#login>div{background:var(--card);padding:26px;border-radius:14px;border:1px solid var(--bd);width:min(340px,92vw)}
+@media(max-width:900px){aside{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.2s}aside.open{transform:none}#burger{display:block}.gm{grid-template-columns:1fr}.top{padding:14px}#page{padding:10px 14px 40px}}
+</style></head><body>
+<div id="login"><div><h2 style="margin:0 0 6px">Smart Irrigation</h2><p class="sub">Enter the dashboard password.</p>
+<div class="row"><input id="pw" type="password" placeholder="password" class="grow" onkeydown="if(event.key==='Enter')login()"><button class="pri" onclick="login()">Login</button></div><p id="lerr" style="color:var(--rd)"></p></div></div>
+<div class="app">
+<aside id="side"><div class="logo"><i id="logoI"></i><div><b>Smart Irrigation</b><small>ESP32 FIELD NODE</small></div></div><div class="nav" id="nav"></div>
+<div class="side-st"><span class="dot" id="sdot"></span><span id="stxt">Connecting</span></div></aside>
+<div class="main"><div class="top"><button id="burger" onclick="$('#side').classList.toggle('open')">Menu</button>
+<div><h1 id="pgT"></h1><div class="sub" id="pgS"></div></div>
+<div class="pills"><span class="pill blue" id="pMode">Mode</span><span class="pill" id="pOn">…</span><button class="gh" onclick="logout()">Logout</button></div></div>
+<section id="page"></section></div></div>
+<div id="toasts"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(v,d=1,u='')=>v==null||isNaN(v)?'–':(+v).toFixed(d)+u;
+const T=(id,t)=>{const e=$('#'+id);if(e)e.textContent=t},W=(id,w)=>{const e=$('#'+id);if(e)e.style.width=w},HT=(id,h)=>{const e=$('#'+id);if(e)e.innerHTML=h},V=(id)=>{const e=$('#'+id);return e?e.value:''};
+const ICONS={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+pump:'<path d="M3 8c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1 4-1"/><path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1 4-1"/><path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1 4-1"/>',
+soil:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',tank:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/>',
+cloud:'<path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+sprout:'<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+chart:'<path d="M4 4v16h16"/><path d="M8 15l4-5 3 3 5-7"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
+spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>';
+const WHY={'running':'Pump is running','HOLD mode':'Held by you – press Auto to resume','fault latched':'A fault is latched','boot/rest wait':'Waiting (start-up or rest period)','daily run limit':'Daily run limit reached','soil sensor invalid':'Soil probe reading invalid','DHT invalid':'Temperature sensor invalid','model unavailable':'Model not ready','tank sensor invalid':'Tank sensor has no echo – pump blocked','tank low (below cut-off)':'Tank too low – pump blocked','rain':'Rain detected – not watering','confirming WATER':'Soil is dry – confirming…','soil OK (no water needed)':'Running normally in auto mode','ready':'Ready'};
+const ago=ts=>{if(!ts)return'never';const s=Math.max(0,Date.now()/1000-ts);return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
+const vol=ml=>ml==null?'–':ml>=2000?(ml/1000).toFixed(2)+' L':Math.round(ml)+' mL';
+const clock=ts=>new Date(ts*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const dtime=ts=>new Date(ts*1000).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const decision=p=>p==null?['Waiting for readings','b']:p>=0.6?['Irrigate','g']:p<=0.4?['No water needed','g']:['Undecided','a'];
+
+let FAST=0,S=null,route='overview',PG=null,H=null,HT_RANGE=6,HT_TAB='soil',CH={},CMDS=[],SCH=[],WX=null,WK=null,PA=[],AL={active:[],resolved:[]},cropDirty=false,volDirty=false,loadTimer=null;
+async function api(p,o){const r=await fetch(p,o);if(r.status==401){$('#login').style.display='grid';throw new Error('401')}return r.json()}
+const post=(p,b,m)=>api(p,{method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+async function login(){const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:V('pw')})});
+ if(r.ok){$('#login').style.display='none';$('#pw').value='';tick();show()}else T('lerr',(await r.json()).error)}
+async function logout(){await fetch('/api/logout',{method:'POST'});$('#login').style.display='grid'}
+function toast(t,e){const d=document.createElement('div');d.className='toast'+(e?' e':'');d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4500)}
+async function cmd(b){try{const r=await post('/api/command',b);if(r.error){toast(r.error,1);return}FAST=8;toast('Sent: '+r.cmd+' – waiting for the device…');watch(r.id)}catch(e){}}
+async function watch(id,n=0){try{const r=await api('/api/command/'+id);if(r.status==='done'){toast('Done: the device executed "'+r.cmd+'"');tick();return}
+ if(r.status==='expired'){toast('Not delivered – device offline?',1);return}if(n<50)setTimeout(()=>watch(id,n+1),350)}catch(e){}}
+
+/* ---------- charts ---------- */
+function chart(cv,xs,series,o){o=o||{};cv._cfg={xs,series,o};draw(cv,-1);
+ cv.onmousemove=cv.ontouchmove=e=>{const p=e.touches?e.touches[0]:e,rc=cv.getBoundingClientRect(),L=44,R=10,i=Math.round((p.clientX-rc.left-L)/(rc.width-L-R)*(xs.length-1));if(i>=0&&i<xs.length)draw(cv,i)};cv.onmouseleave=()=>draw(cv,-1)}
+function draw(cv,hov){const {xs,series,o}=cv._cfg;const r=devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||240;cv.width=w*r;cv.height=h*r;const g=cv.getContext('2d');g.scale(r,r);
+ const mu='#7f90a5',bd='#1b2a3a';let vs=[];series.forEach(s=>s.y.forEach(v=>{if(v!=null)vs.push(v)}));
+ if(!vs.length){g.fillStyle=mu;g.font='13px system-ui';g.fillText('No data in this time range yet',14,26);return}
+ let lo=o.min!=null?o.min:Math.min(...vs),hi=o.max!=null?o.max:Math.max(...vs);if(o.hline!=null){lo=Math.min(lo,o.hline-3);hi=Math.max(hi,o.hline+3)}if(hi-lo<2){lo-=1;hi+=1}
+ const L=44,R=10,Tp=10,B=24,X=i=>L+(w-L-R)*i/(xs.length-1||1),Y=v=>Tp+(h-Tp-B)*(1-(v-lo)/(hi-lo));
+ g.font='11px system-ui';g.lineWidth=1;g.strokeStyle=bd;g.fillStyle=mu;g.textAlign='right';
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();g.fillText(hi-lo<6?v.toFixed(1):Math.round(v),L-6,y+4)}
+ g.textAlign='center';for(let i=0;i<=8;i++){const p=i/8,t=new Date((xs[0]+(xs[xs.length-1]-xs[0])*p)*1000);g.fillText((o.hours||6)>24?t.toLocaleDateString([],{day:'numeric',month:'short'}):t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),L+(w-L-R)*p,h-6)}
+ if(o.hline!=null){g.setLineDash([6,5]);g.strokeStyle='#f5a524';g.beginPath();g.moveTo(L,Y(o.hline));g.lineTo(w-R,Y(o.hline));g.stroke();g.setLineDash([]);g.fillStyle='#f5a524';g.textAlign='right';g.fillText(o.hlabel||'',w-R,Y(o.hline)-5)}
+ series.forEach(s=>{const segs=[];let sg=[];s.y.forEach((v,i)=>{if(v==null){if(sg.length)segs.push(sg);sg=[]}else sg.push([X(i),Y(v)])});if(sg.length)segs.push(sg);
+  g.lineJoin='round';segs.forEach(p=>{if(p.length<2){g.fillStyle=s.c;g.beginPath();g.arc(p[0][0],p[0][1],3,0,7);g.fill();return}
+   if(s.step){g.beginPath();p.forEach((q,i)=>{if(i){g.lineTo(q[0],p[i-1][1])}else g.moveTo(q[0],q[1]);g.lineTo(q[0],q[1])});g.strokeStyle=s.c;g.lineWidth=1.8;g.stroke();return}
+   if(s.fill!==false){const gr=g.createLinearGradient(0,Tp,0,h-B);gr.addColorStop(0,s.c+'55');gr.addColorStop(1,s.c+'06');g.beginPath();g.moveTo(p[0][0],h-B);p.forEach(q=>g.lineTo(q[0],q[1]));g.lineTo(p[p.length-1][0],h-B);g.closePath();g.fillStyle=gr;g.fill()}
+   g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=s.c;g.lineWidth=2;g.stroke()})});
+ if(hov>=0){const x=X(hov);g.strokeStyle='#8aa0b6';g.lineWidth=1;g.beginPath();g.moveTo(x,Tp);g.lineTo(x,h-B);g.stroke();
+  const lines=[new Date(xs[hov]*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+((o.hours||6)>24?'  '+new Date(xs[hov]*1000).toLocaleDateString([],{day:'numeric',month:'short'}):'')];
+  series.forEach(s=>{const v=s.y[hov];if(v!=null){g.fillStyle=s.c;g.beginPath();g.arc(x,Y(v),4,0,7);g.fill();lines.push([s.n,(+v).toFixed(s.d!=null?s.d:1),s.c])}});
+  g.font='12px system-ui';const bw=Math.max(...lines.map(l=>g.measureText(Array.isArray(l)?l[0]+' '+l[1]:l).width))+26,bh=lines.length*16+8,bx=Math.min(Math.max(x+10,L),w-R-bw);
+  g.fillStyle='#0b141d';g.strokeStyle='#27394d';g.beginPath();g.roundRect?g.roundRect(bx,Tp+4,bw,bh,8):g.rect(bx,Tp+4,bw,bh);g.fill();g.stroke();g.textAlign='left';
+  lines.forEach((l,i)=>{const y=Tp+20+i*16;if(!Array.isArray(l)){g.fillStyle='#7f90a5';g.fillText(l,bx+10,y)}else{g.fillStyle=l[2];g.beginPath();g.arc(bx+13,y-4,3,0,7);g.fill();g.fillStyle='#e7eef6';g.fillText(l[0]+' '+l[1],bx+22,y)}})}}
+function bars(cv,labels,vals,color,fmt){const r=devicePixelRatio||1,w=cv.clientWidth||400,h=cv.clientHeight||200;cv.width=w*r;cv.height=h*r;const g=cv.getContext('2d');g.scale(r,r);
+ const max=Math.max(1,...vals),bw=(w-8)/vals.length;g.font='11px system-ui';g.textAlign='center';
+ vals.forEach((v,i)=>{const bh=Math.max(v>0?3:0,(h-46)*v/max),x=4+i*bw+bw*.18;g.fillStyle=color;g.beginPath();g.roundRect?g.roundRect(x,h-24-bh,bw*.64,bh,5):g.rect(x,h-24-bh,bw*.64,bh);g.fill();g.fillStyle='#7f90a5';g.fillText(fmt(v),4+i*bw+bw/2,h-28-bh);g.fillText(labels[i],4+i*bw+bw/2,h-8)})}
+async function getHist(h){try{return await api('/api/history?hours='+h)}catch(e){return null}}
+
+/* ---------- reusable pieces ---------- */
+const card=(lab,icon,inner,link)=>'<div class="card"><div class="lab"><span>'+lab+'</span>'+(icon?ic(icon):'')+'</div>'+inner+(link?'<a class="more" href="#/'+link+'">DETAILS ›</a>':'')+'</div>';
+const runBtns=()=>'<div class="row"><button class="pri" onclick="cmd({cmd:\'mode\',value:\'auto\'})">Auto</button><button class="dan" onclick="cmd({cmd:\'stop\'})">Stop and hold</button><button onclick="cmd({cmd:\'on\',sec:10})">Run pump now</button></div>';
+function cropOptions(){return Object.keys(S?S.crops:{}).map(k=>'<option value="'+k+'">'+esc(S.crops[k].name)+'</option>').join('')}
+function alertRow(a){return '<div class="al">'+ic(a.level==='alert'?'warn':'bell')+'<div><span class="chip '+(a.level==='alert'?'r':'a')+'">'+(a.level==='alert'?'alert':'warning')+'</span> '+esc(a.text)+'<div class="sub">'+ago(a.since)+'</div></div></div>'}
+
+/* ---------- pages ---------- */
+const PAGES={
+overview:{t:'Overview',s:'Live view of the whole field node',icon:'grid',grp:'MONITOR',
+ build:()=>'<div class="g4">'+card('PUMP','pump','<div class="num" id="o_pump">–</div><div class="sub" id="o_pump_s"></div>','pump')
+ +card('SOIL MOISTURE','soil','<div class="num"><span id="o_soil">–</span><span class="u">%</span></div><div class="bar"><i id="o_soil_b"></i><b id="o_soil_t" style="display:none"></b></div><div class="sub" id="o_soil_s"></div>','soil')
+ +card('WATER TANK','tank','<div class="num"><span id="o_tank">–</span><span class="u">%</span></div><div class="bar bl"><i id="o_tank_b"></i></div><div class="sub" id="o_tank_s"></div>','tank')
+ +card('AIR &amp; RAIN','cloud','<div class="num"><span id="o_temp">–</span><span class="u">°C</span></div><div class="sub" id="o_air_s"></div>','air')+'</div>'
+ +'<div class="g4">'+card('CONTROLS','sliders',runBtns(),'controls')
+ +card('CROP','sprout','<div class="num" style="font-size:24px;font-family:inherit" id="o_crop">–</div><div class="sub" id="o_crop_s"></div>','crop')
+ +card('ON-DEVICE MODEL','cpu','<div style="font-weight:600" id="o_dec">–</div><div class="bar"><i id="o_pw_b"></i></div><div class="sub" id="o_pw_s"></div>','model')
+ +card('TANK PLANNING','timer','<div class="num"><span id="o_plan">–</span></div><div class="sub" id="o_plan_s"></div>','plan')+'</div>'
+ +'<div class="gm"><div class="card"><div class="lab"><span>LAST 24 HOURS – SOIL MOISTURE</span><a href="#/history" style="color:#34d399">OPEN HISTORY ›</a></div><canvas id="c_ov"></canvas><div class="sub" id="o_foot"></div></div>'
+ +'<div class="card"><div class="lab"><span>ALERTS</span>'+ic('bell')+'</div><div id="o_al"></div><a class="more" href="#/alerts">ALL ALERTS ›</a></div></div>',
+ update(){const s=S.state;if(!s)return;
+  T('o_pump',s.pump?'ON':'OFF');T('o_pump_s',s.pump?'Running ('+s.src+')':(WHY[s.why]||s.why));
+  T('o_soil',f(s.soil,1));W('o_soil_b',Math.min(100,s.soil||0)+'%');const t=S.crop_threshold,tb=$('#o_soil_t');if(tb){tb.style.display=t?'block':'none';tb.style.left='calc('+t+'% - 1px)'}
+  T('o_soil_s',s.soil_ok?'raw '+s.soil_raw+' · threshold '+f(t,1,'%'):'probe reading invalid');
+  const cap=s.tank_cap_ml,pc=s.tank_ml!=null&&cap?100*s.tank_ml/cap:null;T('o_tank',f(pc,0));W('o_tank_b',(pc||0)+'%');T('o_tank_s',s.tank_ml!=null?vol(s.tank_ml)+' of '+vol(cap):'sensor invalid');
+  T('o_temp',f(s.temp,1));T('o_air_s','humidity '+f(s.hum,0,' %')+' · rain '+f(s.rain,0,' %'));
+  T('o_crop',s.cropname||'–');T('o_crop_s',t?'irrigates below ≈'+t+' % soil':'');
+  const d=decision(s.p_water);T('o_dec',d[0]);W('o_pw_b',(s.p_water!=null?s.p_water*100:0)+'%');T('o_pw_s','P(water) = '+f(s.p_water,2));
+  const p=S.plan;T('o_plan',p&&p.hours?p.hours+' h':'–');T('o_plan_s',p&&p.hours?'target endurance set':'no plan set');
+  T('o_foot','pump runs (24 h) '+S.runs_24h+'   ·   readings (24 h) '+S.readings_24h);
+  HT('o_al',AL.active.length?AL.active.slice(0,2).map(alertRow).join(''):'<div class="sub" style="text-align:center;padding:24px 0">'+ic('ok')+'<br>All clear</div>')},
+ async load(){const h=await getHist(24);if(h&&$('#c_ov'))chart($('#c_ov'),h.t,[{y:h.soil,c:'#10b981',n:'Soil %',d:1}],{min:0,max:100,hours:24,hline:S&&S.crop_threshold,hlabel:S&&S.crop_threshold?S.crop_threshold+'%':''})}},
+
+pump:{t:'Pump',s:'Water pump status, faults and manual runs',icon:'pump',grp:'MONITOR',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>PUMP STATUS</span></div><div class="ring" id="p_ring"><div id="p_big">–</div></div><div class="sub" style="text-align:center" id="p_sub"></div></div>'
+ +'<div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="lab"><span>QUICK ACTIONS</span></div><div class="row"><button class="pri" onclick="cmd({cmd:\'on\',sec:10})">Run pump now (10 s)</button><button class="dan" onclick="cmd({cmd:\'stop\'})">Stop and hold</button><button onclick="cmd({cmd:\'mode\',value:\'auto\'})">Auto</button></div></div>'
+ +'<div class="g4" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><div class="k">RUNS (24 H)</div><div class="v" id="p_runs">–</div></div><div class="tile"><div class="k">LAST IRRIGATION</div><div class="v" id="p_last">–</div></div><div class="tile"><div class="k">LAST SEEN</div><div class="v" id="p_seen">–</div></div></div>'
+ +'<div class="card"><div class="lab"><span>PUMP ACTIVITY – LAST 24 H</span></div><div class="list" id="p_act"></div></div></div></div>'
+ +'<div class="card"><div class="lab"><span>IRRIGATION – LAST 7 DAYS (PUMP MINUTES)</span></div><canvas id="c_wk" style="height:200px"></canvas><div class="sub" id="p_wk_s"></div></div>',
+ update(){const s=S.state;if(!s)return;const on=!!s.pump;$('#p_ring')&&($('#p_ring').className='ring'+(on?' on':''));T('p_big',on?'ON':'OFF');
+  T('p_sub',on?'Running ('+s.src+')':s.mode==='HOLD'?'Held – manual stop':'Idle – '+(WHY[s.why]||s.why));T('p_runs',S.runs_24h);T('p_last',ago(S.last_irrigation_ts));T('p_seen',ago(Date.now()/1000-S.age_s));
+  HT('p_act',PA.length?PA.map(a=>'<div><span>'+dtime(a.ts)+'</span><span class="t"><span class="chip '+(a.kind==='started'?'g':'')+'">'+a.kind+'</span></span></div>').join(''):'<div class="sub">No pump activity in the last 24 h</div>')},
+ async load(){try{PA=await api('/api/pump_activity?hours=24');WK=await api('/api/weekly')}catch(e){return}
+  if($('#c_wk')&&WK){const dn=d=>new Date(d+'T00:00').toLocaleDateString([],{weekday:'short'});bars($('#c_wk'),WK.map(x=>dn(x.date)),WK.map(x=>x.run_s/60),'#10b981',v=>v?v.toFixed(1):'0');
+   T('p_wk_s',WK.reduce((a,x)=>a+x.cycles,0)+' cycle(s) this week · about '+WK.reduce((a,x)=>a+x.est_ml,0)+' mL (run time × pump rate)')}PG.update()}},
+
+soil:{t:'Soil Moisture',s:'Raw sensor reading, mapped % and crop threshold',icon:'soil',grp:'MONITOR',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>LIVE SOIL MOISTURE</span><span class="chip" id="s_chip">–</span></div><div class="num" style="font-size:56px"><span id="s_v">–</span><span class="u">%</span></div><div class="bar"><i id="s_b"></i><b id="s_t" style="display:none"></b></div><div class="sub" id="s_thr"></div>'
+ +'<div class="g4" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="tile"><div class="k">RAW ADC</div><div class="v" id="s_raw">–</div></div><div class="tile"><div class="k">MAPPING</div><div class="v" style="font-size:13px" id="s_map">–</div></div></div>'
+ +'<div class="sub" id="s_note" style="margin-top:12px"></div></div>'
+ +'<div class="card"><div class="lab"><span>LAST 6 HOURS</span></div><canvas id="c_soil"></canvas></div></div>'
+ +'<div class="card"><div class="lab"><span>CALIBRATE THE PROBE</span></div><p class="sub" style="margin:0 0 10px">Put the probe in <b>dry soil</b>, wait ~10 s, press “Set DRY”. Then in <b>fully wet soil</b>, press “Set WET”. The board saves both values.</p><div class="row"><button onclick="cmd({cmd:\'cal\',value:\'dry\'})">Set DRY now</button><button onclick="cmd({cmd:\'cal\',value:\'wet\'})">Set WET now</button></div></div>',
+ update(){const s=S.state;if(!s)return;const t=S.crop_threshold;T('s_v',f(s.soil,1));W('s_b',Math.min(100,s.soil||0)+'%');const tb=$('#s_t');if(tb){tb.style.display=t?'block':'none';tb.style.left='calc('+t+'% - 1px)'}
+  const ch=$('#s_chip');if(ch){if(!s.soil_ok){ch.textContent='Probe invalid';ch.className='chip r'}else if(t&&s.soil<t){ch.textContent='Below threshold';ch.className='chip a'}else{ch.textContent='Above threshold';ch.className='chip g'}}
+  T('s_thr','threshold '+f(t,1,'%'));T('s_raw',s.soil_raw);T('s_map','dry '+s.cal_dry+' → wet '+s.cal_wet);T('s_note','Active crop '+s.cropname+' – training data irrigates below ≈ '+f(t,1,'% soil moisture'))},
+ async load(){const h=await getHist(6);if(h&&$('#c_soil'))chart($('#c_soil'),h.t,[{y:h.soil,c:'#10b981',n:'Soil %',d:1}],{min:0,max:100,hline:S&&S.crop_threshold,hlabel:S&&S.crop_threshold?S.crop_threshold+'%':''})}},
+
+tank:{t:'Water Tank',s:'Ultrasonic level, volume and sensor health',icon:'tank',grp:'MONITOR',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>TANK LEVEL</span></div><div class="row" style="justify-content:center;gap:30px"><div class="tankg"><i id="t_fill" style="height:0"></i></div><div><div class="num" style="font-size:52px"><span id="t_pc">–</span><span class="u">%</span></div><div style="color:#38bdf8;font-family:var(--mono);font-size:18px" id="t_vol"></div><div class="sub" id="t_cap"></div></div></div></div>'
+ +'<div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="lab"><span>ULTRASONIC SENSOR HEALTH</span></div><div class="note i" id="t_health">–</div></div>'
+ +'<div class="g4" style="grid-template-columns:1fr 1fr"><div class="tile"><div class="k">TANK ENDURANCE PLAN</div><div class="v" id="t_plan">–</div></div><div class="tile"><div class="k">STATUS</div><div class="v" style="font-size:15px" id="t_stat">–</div></div>'
+ +'<div class="tile"><div class="k">USABLE WATER</div><div class="v" id="t_use">–</div></div><div class="tile"><div class="k">ESTIMATED DAYS LEFT</div><div class="v" id="t_days">–</div></div></div><div class="sub" id="t_basis"></div></div></div>',
+ update(){const s=S.state;if(!s)return;const cap=s.tank_cap_ml,ok=s.tank_ml!=null,pc=ok&&cap?100*s.tank_ml/cap:0;T('t_pc',ok?f(pc,0):'–');const fl=$('#t_fill');if(fl)fl.style.height=Math.min(100,pc)+'%';
+  T('t_vol',ok?vol(s.tank_ml):'');T('t_cap','capacity '+vol(cap));const h=$('#t_health');if(h){if(ok){h.className='note i';h.textContent='Sensor reading is valid – last raw distance '+f(s.dist_raw,1)+' cm from the water surface.'}else{h.className='note';h.textContent='No valid echo (raw '+f(s.dist_raw,1)+' cm) – pump is blocked. Check the ultrasonic wiring: VCC 5 V, GND, TRIG, ECHO.'}}
+  const p=S.plan||{};T('t_plan',p.hours?p.hours+' h':'–');T('t_stat',p.status||'–');T('t_use',vol(s.usable_ml));const d=S.days_left;T('t_days',d&&d.days!=null?d.days+' days':'–');T('t_basis',d?d.basis:'')}},
+
+air:{t:'Air &amp; Rain',s:'Temperature, humidity and rain sensor',icon:'cloud',grp:'MONITOR',
+ build:()=>'<div class="g4" style="grid-template-columns:repeat(3,1fr)"><div class="card"><div class="lab"><span>TEMPERATURE</span></div><div class="num"><span id="a_t">–</span><span class="u">°C</span></div></div><div class="card"><div class="lab"><span>HUMIDITY</span></div><div class="num"><span id="a_h">–</span><span class="u">%</span></div></div><div class="card"><div class="lab"><span>RAIN SENSOR</span></div><div class="num"><span id="a_r">–</span><span class="u">%</span></div></div></div>'
+ +'<div class="card"><div class="lab"><span>LAST 6 HOURS – CLIMATE</span></div><canvas id="c_air"></canvas></div>'
+ +'<div class="card"><div class="lab"><span>WEATHER FORECAST (OPEN-METEO)</span></div><div class="sub" id="a_now"></div><div class="g4" id="a_fc" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:10px"></div></div>',
+ update(){const s=S.state;if(!s)return;T('a_t',f(s.temp,1));T('a_h',f(s.hum,0));T('a_r',f(s.rain,0))},
+ async load(){const h=await getHist(6);if(h&&$('#c_air'))chart($('#c_air'),h.t,[{y:h.hum,c:'#38bdf8',n:'Humidity %',d:0},{y:h.temp,c:'#fb923c',n:'Temp °C',d:1},{y:h.rain,c:'#6366f1',n:'Rain %',d:0,fill:false}],{min:0});
+  try{WX=await api('/api/weather')}catch(e){return}if(WX.data){const d=WX.data.daily,c=WX.data.current;T('a_now','Now '+c.temperature_2m+' °C, '+c.relative_humidity_2m+' % humidity, wind '+c.wind_speed_10m+' km/h · rain chance next hour '+(WX.data.hourly.precipitation_probability[0]??'–')+' %');
+   HT('a_fc',[7,8,9,10,11,12,13].map(i=>'<div class="tile"><div class="k">'+new Date(d.time[i]+'T00:00').toLocaleDateString([],{weekday:'short'}).toUpperCase()+'</div><div class="v">'+(d.precipitation_probability_max[i]??'–')+'%</div><div class="sub">'+(d.precipitation_sum[i]??0).toFixed(1)+' mm · '+Math.round(d.temperature_2m_max[i])+'°</div></div>').join(''))}else T('a_now','Weather not available'+(WX.error?' ('+WX.error+')':' yet')+'. Watering does not depend on it.')}},
+
+disease:{t:'Plant Health',s:'Photograph a leaf and get a disease check from the AI model',icon:'sprout',grp:'MONITOR',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>SCAN A LEAF</span>'+ic('sprout')+'</div>'
+ +'<div class="sub" style="margin:0 0 10px">Photograph ONE leaf, close up, in daylight, on a plain background, with the spots or damage in view.</div>'
+ +'<input type="file" id="d_cam" accept="image/*" capture="environment" hidden onchange="scanFile(this.files[0]);this.value=\'\'"><input type="file" id="d_gal" accept="image/*" hidden onchange="scanFile(this.files[0]);this.value=\'\'">'
+ +'<div class="row"><button class="pri" onclick="pick(\'d_cam\')">Take photo</button><button onclick="pick(\'d_gal\')">Choose image</button></div>'
+ +'<div id="d_prev" style="margin-top:14px"></div><div class="sub" id="d_msg"></div></div>'
+ +'<div class="card"><div class="lab"><span>RESULT</span>'+ic('cpu')+'</div><div id="d_res"><div class="sub">No scan yet. Take or choose a photo.</div></div></div></div>'
+ +'<div class="g2"><div class="card"><div class="lab"><span>RECENT SCANS</span></div><div class="list" id="d_hist"></div></div>'
+ +'<div class="card"><div class="lab"><span>WHAT THIS MODEL CAN AND CANNOT DO</span></div><div class="note i" id="d_info">Loading…</div>'
+ +'<div class="sub" style="margin-top:10px">It recognises 14 plants (apple, blueberry, cherry, maize, grape, orange, peach, pepper, potato, raspberry, soybean, squash, strawberry, tomato). Of your irrigation crops it knows <b>maize</b> (3 diseases + healthy) and <b>soybean</b> (healthy only). It does <b>not</b> know wheat, rice, cotton or jowar – for those the answer is unreliable. A photo is a guide, not a diagnosis.</div></div></div>',
+ update(){},
+ async load(){loadScans();try{const i=await api('/api/disease/info');if(i.loaded)T('d_info','Model: '+i.model_name+' · '+i.classes+' classes · validation accuracy '+(i.val_accuracy!=null?(i.val_accuracy*100).toFixed(1)+' %':'n/a')+' (measured on the training-style validation set; real field photos are usually harder).');
+   else T('d_info',i.error?('Model not loaded: '+i.error+'. Install with: pip install torch torchvision timm pillow, and put the model in server/models/.'):'Model is still loading… try again in a few seconds.')}catch(e){}}},
+
+controls:{t:'Controls',s:'Manual overrides, speaker and fault handling',icon:'sliders',grp:'MANAGE',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>PUMP CONTROL</span></div><div class="row"><button class="pri" onclick="cmd({cmd:\'mode\',value:\'auto\'})">Auto</button><button class="dan" onclick="cmd({cmd:\'stop\'})">Stop and hold</button><button onclick="cmd({cmd:\'clear\'})">Clear fault</button></div>'
+ +'<div class="lab" style="margin-top:18px"><span>RUN DURATION</span></div><div class="row"><input type="number" id="c_sec" min="1" max="60" value="10" style="width:90px"><span class="sub" style="margin:0">seconds</span><button class="pri" onclick="cmd({cmd:\'on\',sec:+V(\'c_sec\')})">Run pump now</button></div>'
+ +'<div class="lab" style="margin-top:18px"><span>SPEAKER</span>'+ic('spk')+'</div><div class="row"><button onclick="cmd({cmd:\'speaker\',value:\'on\'})">Speaker on</button><button onclick="cmd({cmd:\'speaker\',value:\'off\'})">Speaker off</button><span class="sub" style="margin:0">Speaker: <b id="c_spk">–</b></span></div>'
+ +'<div class="row" style="margin-top:10px"><span class="sub" style="margin:0">Volume</span><input type="range" id="c_vol" min="0" max="100" style="flex:1" oninput="volDirty=true;T(\'c_vol_v\',this.value)" onchange="cmd({cmd:\'vol\',value:+this.value});volDirty=false"><b id="c_vol_v">–</b></div><div class="sub">Volume resets to the <code>SPEAKER_VOLUME</code> setting in the sketch after a reboot.</div></div>'
+ +'<div class="card"><div class="lab"><span>COMMAND QUEUE</span><span class="chip" id="c_n">–</span></div><div class="list" id="c_q"></div></div></div>',
+ update(){const s=S.state;if(!s)return;T('c_spk',s.spk==null?'–':s.spk?'on':'muted');if(!volDirty&&s.vol!=null){const v=$('#c_vol');if(v)v.value=s.vol;T('c_vol_v',s.vol)}
+  T('c_n',CMDS.length+' recent');HT('c_q',CMDS.map(c=>'<div><div><b style="font-family:var(--mono)">'+esc(c.kind)+'</b><div class="sub" style="margin:0">'+esc(JSON.stringify(c.args))+'</div></div><span class="t"><span class="chip '+(c.status==='acked'?'g':c.status==='expired'?'r':'a')+'">'+c.status+'</span><br>'+clock(c.ts)+'</span></div>').join('')||'<div class="sub">No commands yet</div>')},
+ async load(){try{CMDS=await api('/api/commands')}catch(e){return}PG.update()}},
+
+crop:{t:'Crop',s:'Active crop and its irrigation threshold',icon:'sprout',grp:'MANAGE',
+ build:()=>'<div class="g2" style="grid-template-columns:minmax(280px,1fr) 2fr"><div class="card"><div class="lab"><span>ACTIVE CROP</span></div><div class="num" style="font-size:30px;font-family:inherit" id="k_name">–</div><div class="sub" id="k_sub"></div><div class="lab" style="margin-top:18px"><span>CHANGE CROP</span></div><div class="row"><select id="k_sel" class="grow" onchange="cropDirty=true"></select><button class="pri" onclick="cmd({cmd:\'crop\',id:+V(\'k_sel\')})">Apply</button></div><div class="sub">Applying sends a crop command to the device queue.</div></div>'
+ +'<div class="card"><div class="lab"><span>CROPS THE MODEL WAS TRAINED ON</span></div><div class="g4" id="k_grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div><div class="sub" style="margin-top:10px">Thresholds are where your training data switches to “water” (24 °C, 70 % humidity). Jowar is not in the training data, so it is not offered.</div></div></div>',
+ update(){const s=S.state;if(!s)return;const sel=$('#k_sel');if(sel&&!sel.options.length)sel.innerHTML=cropOptions();if(sel){if(cropDirty&&+sel.value===s.crop)cropDirty=false;if(!cropDirty)sel.value=s.crop}
+  T('k_name',s.cropname);T('k_sub','irrigates below ≈ '+f(S.crop_threshold,1,'% soil moisture'));HT('k_grid',Object.keys(S.crops).map(k=>'<div class="tile" style="'+(+k===s.crop?'border-color:#10b981':'')+'"><div class="v" style="font-family:inherit;font-size:16px">'+esc(S.crops[k].name)+(+k===s.crop?' ✓':'')+'</div><div class="num" style="font-size:24px;color:#34d399">'+S.crops[k].thr+'<span class="u">%</span></div><div class="sub">IRRIGATION THRESHOLD</div></div>').join(''))}},
+
+model:{t:'On-Device Model',s:'Edge ML decision: water or hold',icon:'cpu',grp:'MANAGE',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>EDGE MODEL DECISION</span>'+ic('cpu')+'</div><div style="text-align:center;margin:20px 0"><span class="chip" style="font-size:18px;padding:12px 26px" id="m_dec">–</span></div><div class="sub" style="text-align:center" id="m_txt"></div><div class="row" style="justify-content:space-between;margin-top:14px"><span class="sub" style="margin:0">HOLD</span><span class="sub" style="margin:0">IRRIGATE</span></div><div class="bar"><i id="m_b"></i></div></div>'
+ +'<div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="lab"><span>HOW TO READ THIS</span></div><div class="note i" id="m_how"></div></div><div class="card"><div class="lab"><span>INPUTS THE MODEL SEES</span></div><div class="g4" style="grid-template-columns:repeat(2,1fr)" id="m_in"></div></div><div class="card"><div class="lab"><span>LAST INFERENCE</span></div><span class="chip" id="m_last">–</span> <span class="sub" id="m_ago"></span></div></div></div>',
+ update(){const s=S.state;if(!s)return;const d=decision(s.p_water);const e=$('#m_dec');if(e){e.textContent=d[0];e.className='chip '+d[1]}
+  T('m_txt',s.p_water==null?'Needs valid soil and temperature readings':'Model says: '+d[0].toLowerCase()+' (probability of “water”: '+f(s.p_water,2)+')');W('m_b',(s.p_water!=null?s.p_water*100:0)+'%');
+  T('m_how','The tiny model runs on the ESP32 itself. For crop '+s.cropname+', the training data irrigates below ≈ '+f(S.crop_threshold,1)+' % soil moisture. When the probability of “water” stays above 0.6 the pump starts; below 0.4 it stops.');
+  HT('m_in',[['CROP',s.cropname],['SOIL %',f(s.soil,1)],['TEMP °C',f(s.temp,1)],['HUMIDITY %',f(s.hum,0)]].map(x=>'<div class="tile"><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>').join(''));
+  const l=$('#m_last');if(l){l.textContent=s.p_water==null?'none':(s.p_water>=0.5?'water':'no_water');l.className='chip '+(s.p_water==null?'':s.p_water>=0.5?'a':'g')}T('m_ago',ago(Date.now()/1000-S.age_s))}},
+
+plan:{t:'Tank Planning',s:'Plan how long the tank must last',icon:'timer',grp:'MANAGE',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>PLANNING TARGET</span></div><div class="num" style="font-size:52px"><span id="n_h">–</span><span class="u"> hours</span></div><div class="sub">the usable water should last this long before a refill</div><div class="row" style="margin-top:14px"><span class="sub" style="margin:0">HOURS</span><input type="number" id="n_in" min="0" max="168" step="0.5" style="width:110px"><button class="pri" onclick="setPlan()">Set</button><button onclick="setPlan(0)">Turn off</button></div></div>'
+ +'<div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="lab"><span>CURRENT TANK RESERVE</span></div><div class="num"><span id="n_pc">–</span><span class="u">%</span></div><div class="bar bl"><i id="n_b"></i></div><div class="sub" id="n_sub"></div></div>'
+ +'<div class="note">Tank planning tells the device how many hours the current usable water must last. The device paces automatic irrigation to stay within that budget and the dashboard warns you if the tank may run dry early.</div>'
+ +'<div class="g4" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><div class="k">BUDGET</div><div class="v" id="n_bud">–</div></div><div class="tile"><div class="k">ESTIMATED ENDURANCE</div><div class="v" id="n_end">–</div></div><div class="tile"><div class="k">STATUS</div><div class="v" style="font-size:15px" id="n_st">–</div></div></div></div></div>',
+ update(){const s=S.state;if(!s)return;const p=S.plan||{};T('n_h',p.hours?p.hours:'–');const cap=s.tank_cap_ml,pc=s.tank_ml!=null&&cap?100*s.tank_ml/cap:null;T('n_pc',f(pc,0));W('n_b',(pc||0)+'%');T('n_sub',vol(s.tank_ml)+' of '+vol(cap));
+  T('n_bud',p.budget_ml_h?Math.round(p.budget_ml_h)+' mL/h':'–');T('n_end',p.endurance_h?p.endurance_h+' h':'no use yet');T('n_st',p.status||'–')}},
+
+schedule:{t:'Schedule',s:'Timed watering plans for each crop',icon:'cal',grp:'MANAGE',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>NEW WATERING SLOT</span></div><div class="sub" style="margin:0 0 4px">NAME</div><input type="text" id="sc_name" value="Morning watering" style="width:100%">'
+ +'<div class="row" style="margin-top:12px"><div class="grow"><div class="sub" style="margin:0 0 4px">START TIME</div><input type="time" id="sc_time" value="07:00" style="width:100%"></div><div class="grow"><div class="sub" style="margin:0 0 4px">DURATION (MIN, 1–10)</div><input type="number" id="sc_min" min="1" max="10" value="2" style="width:100%"></div></div>'
+ +'<div class="sub" style="margin:12px 0 4px">DAYS</div><div class="days" id="sc_days">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>'<label><input type="checkbox" value="'+i+'" checked><span>'+d+'</span></label>').join('')+'</div>'
+ +'<button class="pri" style="width:100%;margin-top:14px" onclick="addSlot()" id="sc_add">Add schedule</button></div>'
+ +'<div class="card"><div class="lab"><span>SCHEDULED SLOTS</span>'+ic('cal')+'</div><div class="list" id="sc_list"></div>'
+ +'<label class="row" style="margin-top:10px;font-size:13px"><input type="checkbox" id="sc_skip" onchange="post(\'/api/settings\',{smart_skip:this.checked})"> Skip a slot if it is raining or the soil is already wet</label>'
+ +'<div class="sub">The server starts a slot; the device still checks the tank and faults before running. A slot only runs while the active crop matches its crop.</div></div></div>',
+ update(){const s=S.state;T('sc_add','Add schedule for '+(s&&s.state?s.state.cropname:'crop'));const k=$('#sc_skip');if(k&&s)k.checked=!!S.smart_skip;
+  HT('sc_list',SCH.map(x=>'<div><label class="sw"><input type="checkbox" '+(x.enabled?'checked':'')+' onchange="post(\'/api/schedule/'+x.id+'/toggle\').then(load)"><span></span></label><div><b>'+esc(x.name)+'</b><div class="sub" style="margin:0"><span style="font-family:var(--mono);color:#34d399">'+x.start+'</span> · '+x.minutes+' min · '+esc(x.crop_name)+' · '+x.days.map(d=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d]).join(' ')+'</div></div><span class="t"><button class="gh" onclick="delSlot('+x.id+')">Delete</button></span></div>').join('')||'<div class="sub">No slots yet</div>')},
+ async load(){try{SCH=await api('/api/schedule')}catch(e){return}PG.update()}},
+
+alerts:{t:'Alerts',s:'Faults and warnings from the field',icon:'bell',grp:'INSIGHTS',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>ACTIVE ALERTS</span><button class="gh" onclick="post(\'/api/alerts/clear\').then(load)">Clear all</button></div><div id="al_a"></div></div><div class="card"><div class="lab"><span>RECENTLY RESOLVED</span></div><div id="al_r"></div></div></div>',
+ update(){HT('al_a',AL.active.length?AL.active.map(alertRow).join(''):'<div class="sub" style="text-align:center;padding:40px 0">'+ic('ok')+'<br><b style="color:var(--tx)">All clear</b><br>No active faults or warnings.</div>');
+  HT('al_r',AL.resolved.map(a=>'<div class="al">'+ic('ok')+'<div>'+esc(a.text)+'<div class="sub">'+ago(a.resolved_at)+'</div></div></div>').join('')||'<div class="sub">Nothing resolved yet</div>')}},
+
+history:{t:'History',s:'Telemetry over the last hour to week',icon:'chart',grp:'INSIGHTS',
+ build:()=>'<div class="card"><div class="row"><div class="tabs grow" id="h_tabs">'+[['soil','Soil'],['air','Climate'],['tank','Tank'],['model','Model and pump']].map(x=>'<button class="tab'+(x[0]===HT_TAB?' on':'')+'" data-k="'+x[0]+'" onclick="hTab(this.dataset.k)">'+x[1]+'</button>').join('')+'</div>'
+ +'<div class="tabs" id="h_rng">'+[[1,'1h'],[6,'6h'],[24,'24h'],[168,'7d']].map(x=>'<button class="tab'+(x[0]===HT_RANGE?' on':'')+'" data-r="'+x[0]+'" onclick="hRange(+this.dataset.r)">'+x[1]+'</button>').join('')+'</div></div>'
+ +'<div style="font-weight:600;margin:14px 0 4px" id="h_title"></div><canvas id="c_h" style="height:320px"></canvas></div><div class="card"><div class="lab"><span>PUMP ACTIVITY IN RANGE</span></div><div id="h_pa"></div></div>',
+ update(){},
+ async load(){drawHist();try{PA=await api('/api/pump_activity?hours='+HT_RANGE)}catch(e){}HT('h_pa',PA.length?PA.map(a=>'<span class="chip '+(a.kind==='started'?'g':'')+'" style="margin:0 6px 6px 0">'+a.kind+' · '+clock(a.ts)+'</span>').join(''):'<span class="sub">No pump activity in this range</span>')}},
+
+device:{t:'Device &amp; API',s:'Connect your ESP32 and watch the command queue',icon:'wifi',grp:'INSIGHTS',
+ build:()=>'<div class="g2"><div class="card"><div class="lab"><span>DEVICE</span>'+ic('wifi')+'</div><div id="d_rows"></div></div>'
+ +'<div class="card"><div class="lab"><span>CONNECT THE ESP32</span></div><div class="sub" style="margin:0 0 6px">Telemetry endpoint (the board posts here every 2 s)</div><pre id="d_ep"></pre><div class="sub" style="margin:12px 0 6px">In the board’s Serial Monitor type</div><pre id="d_cmd"></pre><div class="sub" style="margin-top:10px">Header <code>X-Device-Key</code> must equal the <code>DEVICE_KEY</code> in the board’s <code>secrets.h</code> and in this server’s environment.</div></div></div>'
+ +'<div class="g2"><div class="card"><div class="lab"><span>LATEST TELEMETRY</span></div><pre id="d_json"></pre></div><div class="card"><div class="lab"><span>RECENT COMMANDS</span></div><div class="list" id="d_q"></div></div></div>',
+ update(){const s=S.state;T('d_ep',location.origin+'/api/telemetry');T('d_cmd','server '+location.origin);if(!s)return;
+  const rows=[['Status',S.online?'online':'offline · '+ago(Date.now()/1000-S.age_s)],['Firmware',s.fw],['Uptime',Math.round(s.up/60)+' min'],['Last boot reason',s.boot_reason],['Wi-Fi signal',s.rssi+' dBm'],['Board IP',s.ip||'–'],['Speaker',s.spk?'on (volume '+s.vol+')':'muted']];
+  HT('d_rows',rows.map(r=>'<div class="row" style="padding:7px 0;border-bottom:1px solid var(--bd)"><span class="sub grow" style="margin:0">'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join(''));
+  const j=Object.assign({},s);delete j.ev;delete j._ts;T('d_json',JSON.stringify(j,null,2));
+  HT('d_q',CMDS.map(c=>'<div><b style="font-family:var(--mono)">'+esc(c.kind)+'</b><span class="t"><span class="chip '+(c.status==='acked'?'g':c.status==='expired'?'r':'a')+'">'+c.status+'</span></span></div>').join('')||'<div class="sub">No commands yet</div>')},
+ async load(){try{CMDS=await api('/api/commands')}catch(e){return}PG.update()}}
+};
+const ORDER=['overview','pump','soil','tank','air','disease','controls','crop','model','plan','schedule','alerts','history','device'];
+const GRP_OF={};ORDER.forEach(k=>GRP_OF[k]=PAGES[k].grp);
+
+/* ---------- page helpers ---------- */
+function hTab(k){HT_TAB=k;document.querySelectorAll('#h_tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));drawHist()}
+async function hRange(r){HT_RANGE=r;document.querySelectorAll('#h_rng .tab').forEach(b=>b.classList.toggle('on',+b.dataset.r===r));H=await getHist(r);drawHist();try{PA=await api('/api/pump_activity?hours='+r)}catch(e){}PAGES.history.load2&&0;HT('h_pa',PA.length?PA.map(a=>'<span class="chip '+(a.kind==='started'?'g':'')+'" style="margin:0 6px 6px 0">'+a.kind+' · '+clock(a.ts)+'</span>').join(''):'<span class="sub">No pump activity in this range</span>')}
+async function drawHist(){if(!$('#c_h'))return;if(!H||H._r!==HT_RANGE){H=await getHist(HT_RANGE);if(H)H._r=HT_RANGE}if(!H||!$('#c_h'))return;
+ const cap=S&&S.state?S.state.tank_cap_ml:null,o={hours:HT_RANGE};let ser,title;
+ if(HT_TAB==='soil'){title='Soil moisture (%)';ser=[{y:H.soil,c:'#10b981',n:'Soil %',d:1}];o.min=0;o.max=100;o.hline=S&&S.crop_threshold;o.hlabel=S&&S.crop_threshold?S.crop_threshold+'%':''}
+ else if(HT_TAB==='air'){title='Temperature, humidity, rain';ser=[{y:H.hum,c:'#38bdf8',n:'Humidity %',d:0},{y:H.temp,c:'#fb923c',n:'Temp °C',d:1},{y:H.rain,c:'#6366f1',n:'Rain %',d:0,fill:false}];o.min=0}
+ else if(HT_TAB==='tank'){title='Water tank level (%)';ser=[{y:H.tank_ml.map(v=>v==null||!cap?null:100*v/cap),c:'#38bdf8',n:'Tank %',d:0}];o.min=0;o.max=100}
+ else{title='Model probability and pump state';ser=[{y:H.p_water,c:'#38bdf8',n:'P(water)',d:3},{y:H.pump,c:'#f43f5e',n:'Pump',d:0,step:1}];o.min=0;o.max=1}
+ T('h_title',title);chart($('#c_h'),H.t,ser,o)}
+function setPlan(v){const h=v===undefined?+V('n_in'):v;post('/api/plan',{hours:h}).then(r=>{if(r.error)toast(r.error,1);else{toast('Tank plan saved – sent to the device');tick()}})}
+function addSlot(){const days=[...document.querySelectorAll('#sc_days input:checked')].map(x=>+x.value);const b={name:V('sc_name'),start:V('sc_time'),minutes:+V('sc_min'),days,crop:S&&S.state?S.state.crop:0};
+ post('/api/schedule',b).then(r=>{if(r.error)toast(r.error,1);else{toast('Schedule added');load()}})}
+function delSlot(id){post('/api/schedule/'+id,{},'DELETE').then(load)}
+
+/* ---------- plant health ---------- */
+function pick(id){const e=$('#'+id);if(e)e.click()}
+async function shrink(file,max){max=max||1024;try{const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.9))}catch(e){return file}}
+function showResult(r){const b=r.best,st={healthy:['Looks healthy','g'],disease:['Disease detected','r'],not_confident:['Not confident','a']}[r.status]||['Result','b'];
+ let h='<div class="row"><span class="chip '+st[1]+'">'+st[0]+'</span><span class="sub" style="margin:0">scan #'+r.id+'</span></div>'
+ +'<div style="font-size:20px;font-weight:700;margin:10px 0 2px">'+esc(b.crop)+' – '+esc(b.disease)+'</div>'
+ +'<div class="row"><div class="bar grow" style="margin:6px 0"><i style="width:'+(b.conf*100)+'%"></i></div><b style="font-family:var(--mono)">'+(b.conf*100).toFixed(0)+'%</b></div>';
+ (r.warnings||[]).forEach(w=>{h+='<div class="note" style="margin:8px 0">'+esc(w)+'</div>'});
+ h+='<div class="sub">Other candidates: '+r.top.slice(1).map(t=>esc(t.crop+' – '+t.disease)+' '+(t.conf*100).toFixed(0)+'%').join(' · ')+'</div>'
+ +'<p style="margin:12px 0 6px">'+esc(r.about)+'</p><ol style="margin:0 0 8px 18px;padding:0">'+r.actions.map(a=>'<li style="margin:3px 0">'+esc(a)+'</li>').join('')+'</ol><div class="sub">'+esc(r.footer)+'</div>';
+ HT('d_res',h)}
+async function scanFile(file){if(!file)return;T('d_msg','Preparing photo…');HT('d_prev','<img src="'+URL.createObjectURL(file)+'" style="max-width:100%;max-height:260px;border-radius:10px">');
+ const blob=await shrink(file);const fd=new FormData();fd.append('image',blob,'leaf.jpg');T('d_msg','Analysing with the model… (the first scan can take a few seconds)');
+ try{const r=await fetch('/api/disease/predict',{method:'POST',body:fd});if(r.status==401){$('#login').style.display='grid';return}const j=await r.json();
+  if(!r.ok){T('d_msg',j.error||'Scan failed');toast(j.error||'Scan failed',1);return}T('d_msg','');showResult(j);loadScans()}catch(e){T('d_msg','Upload failed – is the server reachable?')}}
+async function loadScans(){try{const l=await api('/api/disease/scans');
+ HT('d_hist',l.map(x=>'<div style="cursor:pointer" onclick="openScan('+x.id+')"><img src="/api/disease/image/'+x.id+'" style="width:44px;height:44px;object-fit:cover;border-radius:8px"><span><b>'+esc(x.crop)+'</b> – '+esc(x.disease)+'</span><span class="t">'+(x.conf*100).toFixed(0)+'% · '+ago(x.ts)+'</span></div>').join('')||'<div class="sub">No scans yet</div>')}catch(e){}}
+async function openScan(id){try{const r=await api('/api/disease/scan/'+id);HT('d_prev','<img src="/api/disease/image/'+id+'" style="max-width:100%;max-height:260px;border-radius:10px">');showResult(r)}catch(e){}}
+
+/* ---------- router and polling ---------- */
+function nav(){let h='',g='';ORDER.forEach(k=>{const p=PAGES[k];if(p.grp!==g){g=p.grp;h+='<div class="grp">'+g+'</div>'}h+='<a href="#/'+k+'" data-k="'+k+'" class="'+(k===route?'on':'')+'">'+ic(p.icon)+'<span>'+p.t+'</span>'+(k==='alerts'?'<span class="bd" id="nav_bd" style="display:none"></span>':'')+'</a>'});HT('nav',h)}
+function show(){const k=(location.hash.replace('#/','')||'overview');route=PAGES[k]?k:'overview';PG=PAGES[route];HT('pgT',PG.t);T('pgS',PG.s);document.title=PG.t.replace(/&amp;/g,'&')+' – Smart Irrigation';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===route));$('#side').classList.remove('open');
+ CH={};HT('page',PG.build());if(S)PG.update();PG.load&&PG.load()}
+async function load(){try{AL=await api('/api/alerts')}catch(e){}if(PG&&PG.load)PG.load()}
+async function tick(){try{S=await api('/api/state')}catch(e){return}
+ const on=S.online;$('#pOn').className='pill '+(on?'good':'bad');T('pOn',on?'Online':(S.state?'Offline · '+ago(Date.now()/1000-S.age_s):'No data yet'));$('#sdot').className='dot'+(on?' ok':'');T('stxt',on?'Device online':'Device offline');
+ if(S.state){T('pMode','Mode: '+S.state.mode)}const bd=$('#nav_bd');if(bd){bd.style.display=S.alerts_active?'inline':'none';bd.textContent=S.alerts_active}
+ if(route==='overview'||route==='alerts'){try{AL=await api('/api/alerts')}catch(e){}}if(PG)PG.update()}
+$('#logoI').innerHTML=ic('sprout');nav();addEventListener('hashchange',show);addEventListener('resize',()=>{if(PG&&PG.load)PG.load()});
+tick().then(show);(async function loop(){await new Promise(r=>setTimeout(r,FAST>0?600:1500));await tick();if(FAST>0)FAST--;loop()})();setInterval(()=>{if(PG&&PG.load&&route!=='schedule')PG.load()},20000);
+</script></body></html>

@@ -1,0 +1,8 @@
+* text=auto
+*.md text eol=lf
+*.svg text eol=lf
+*.jpg binary
+*.png binary
+*.zip binary
+*.wav binary
+pump_controller/voice_data.h linguist-generated=true
