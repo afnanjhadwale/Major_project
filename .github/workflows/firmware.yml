@@ -1,0 +1,30 @@
+name: ESP32 build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pump_controller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.4.1
+      - name: Install ESP32 toolchain
+        run: |
+          index=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$index"
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$index"
+          arduino-cli lib install "DHT sensor library@1.4.7" "ArduinoJson@6.21.5" "Adafruit SSD1306@2.5.18"
+      - name: Compile a temporary sketch with example configuration
+        run: |
+          mkdir -p "build/pump_controller"
+          cp pump_controller/pump_controller.ino build/pump_controller/pump_controller.ino
+          cp pump_controller/*.h build/pump_controller/
+          cp pump_controller/secrets.example.h build/pump_controller/secrets.h
+          sed -i -E 's/^#define MODEL_V2 +0/#define MODEL_V2 1/' build/pump_controller/pump_controller.ino
+          unzip -q pump_controller/data/*.zip -d "$HOME/Arduino/libraries"
+          arduino-cli compile --fqbn esp32:esp32:esp32 --jobs 2 build/pump_controller
