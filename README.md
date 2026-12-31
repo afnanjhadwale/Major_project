@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="#try-the-dashboard"><strong>Run the demo</strong></a> &nbsp; · &nbsp;
+  <a href="https://afnanjhadwale.github.io/#lab-pump"><strong>Browser lab</strong></a> &nbsp; · &nbsp;
+  <a href="#try-the-dashboard">Run locally</a> &nbsp; · &nbsp;
   <a href="docs/hardware.md">Build the controller</a> &nbsp; · &nbsp;
   <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp;
   <a href="#model-results">Model results</a> &nbsp; · &nbsp;
@@ -30,6 +31,8 @@
 </p>
 
 ## How it works
+
+[Try the browser experiment](https://afnanjhadwale.github.io/#lab-pump) with three dry readings, then raise the rain input to 30%. The experiment uses a simplified score and tank cutoff. [Read the decision logic](pump_controller/pump_controller.ino#L287-L328) or [compare the recorded leaf scans](https://afnanjhadwale.github.io/#lab-leaf).
 
 [![Field sensors feed the ESP32, which controls the relay and pump. A local Flask server connects the dashboard to the controller over Wi-Fi.](docs/images/system-architecture.svg)](docs/images/system-architecture.svg)
 
