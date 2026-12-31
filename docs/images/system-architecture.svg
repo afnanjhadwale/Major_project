@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="598" viewBox="0 0 1200 598" role="img" aria-labelledby="title description">
+  <title id="title">Smart Irrigation system architecture</title>
+  <desc id="description">The ESP32 reads field sensors and controls the pump offline. It exchanges telemetry and commands with a local Flask server. Dashboard, SQLite, leaf classification and Telegram run independently of the field loop.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#091622"/><stop offset="1" stop-color="#0c2229"/></linearGradient>
+    <marker id="green" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#76e6b4"/></marker>
+    <marker id="blue" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#82ccfa"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#edf9fa;font-size:26px;font-weight:600}
+      .sub{font-size:20px;fill:#bed1da;font-weight:400}
+      .zone{font-size:18px;letter-spacing:3px;fill:#7ee9b9}
+      .server{fill:#8cd6ff}
+      .link{stroke:#76e6b4;fill:none;stroke-width:3;marker-end:url(#green)}
+      .net{stroke:#82ccfa;fill:none;stroke-width:3;marker-end:url(#blue);marker-start:url(#blue)}
+      .icon{fill:none;stroke:#7ee9b9;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .ico2{stroke:#8cd6ff}
+    </style>
+  </defs>
+  <rect width="1200" height="598" rx="24" fill="url(#bg)"/>
+  <text x="42" y="52" class="zone">01   /   FIELD CONTROL</text>
+  <text x="1158" y="52" text-anchor="end" class="sub">Works without Wi-Fi</text>
+  <g fill="#102d30" stroke="#265347" stroke-width="2">
+    <rect x="40" y="80" width="310" height="150" rx="17"/>
+    <rect x="432" y="80" width="336" height="150" rx="17" stroke="#65ceac"/>
+    <rect x="850" y="80" width="310" height="150" rx="17"/>
+  </g>
+  <g class="icon">
+    <path d="M68 133q0-12 12-25 12 13 12 25a12 12 0 1 1-24 0Z" transform="translate(0 -6)"/>
+    <rect x="460" y="109" width="28" height="28" rx="4"/><path d="M467 103v6m14-6v6m-14 28v6m14-6v6m-27-27h6m-6 14h6m28-14h6m-6 14h6"/>
+    <circle cx="894" cy="123" r="16"/><path d="m888 115 14 8-14 8Z"/>
+  </g>
+  <text x="107" y="132">Field sensors</text><text x="66" y="174" class="sub">Soil, air, rain and tank</text><text x="66" y="202" class="sub">Flow pulses</text>
+  <text x="510" y="132">ESP32</text><text x="458" y="174" class="sub">Edge Impulse inference</text><text x="458" y="202" class="sub">Tank, rain and runtime checks</text>
+  <text x="929" y="132">Relay and pump</text><text x="876" y="174" class="sub">Timed watering cycles</text><text x="876" y="202" class="sub">OLED and voice alerts</text>
+  <path class="link" d="M351 154H425"/><path class="link" d="M769 154H843"/>
+  <path d="M40 303H563M637 303H1160" stroke="#39535f" stroke-width="2" stroke-dasharray="6 9"/>
+  <path class="net" d="M600 239V367"/>
+  <text text-anchor="end" x="568" y="275" class="sub">Telemetry ↓</text><text x="632" y="275" class="sub">Commands ↑</text>
+  <text x="40" y="347" class="zone server">02   /   LOCAL SERVER</text><text x="1158" y="347" class="sub" text-anchor="end">HTTP over the local network</text>
+  <g fill="#102838" stroke="#2c5065" stroke-width="2">
+    <rect x="40" y="376" width="310" height="178" rx="17"/>
+    <rect x="432" y="376" width="336" height="178" rx="17" stroke="#699cc1"/>
+    <rect x="850" y="376" width="310" height="178" rx="17"/>
+  </g>
+  <path class="net" d="M358 464H424"/><path class="net" d="M776 464H842"/>
+  <g class="icon ico2">
+    <rect x="66" y="404" width="33" height="25" rx="3"/><path d="M76 436h13m-6-7v7m-10-15v-5m9 5v-10m9 10v-7"/>
+    <ellipse cx="475" cy="410" rx="16" ry="6"/><path d="M459 410v20a16 6 0 0 0 32 0v-20m-32 10a16 6 0 0 0 32 0"/>
+    <path d="M878 435l21-21m-18 17q-10-23 26-28 0 33-26 28Z"/>
+  </g>
+  <text x="115" y="428">Dashboard</text><text x="66" y="470" class="sub">Live readings and history</text><text x="66" y="500" class="sub">Schedules and tank plans</text><text x="66" y="530" class="sub">Manual commands</text>
+  <text x="510" y="428">Flask + SQLite</text><text x="458" y="470" class="sub">Sensor history and alerts</text><text x="458" y="500" class="sub">Schedule checks</text><text x="458" y="530" class="sub">Command queue</text>
+  <text x="929" y="428">Optional tools</text><text x="876" y="470" class="sub">Leaf photo classification</text><text x="876" y="500" class="sub">Telegram bot</text><text x="876" y="530" class="sub">Open-Meteo forecasts</text>
+</svg>

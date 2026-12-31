@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/afnanjhadwale/Major_project?style=flat-square&amp;color=087f64">
-  <img alt="Repository size" src="https://img.shields.io/github/repo-size/afnanjhadwale/Major_project?style=flat-square&amp;color=167694">
+  <a href="https://github.com/afnanjhadwale/Major_project/actions/workflows/tests.yml"><img alt="Automated tests" src="https://github.com/afnanjhadwale/Major_project/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/afnanjhadwale/Major_project/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/afnanjhadwale/Major_project?style=flat-square&amp;color=087f64"></a>
   <img alt="ESP32 and Edge Impulse" src="https://img.shields.io/badge/ESP32-Edge%20Impulse-087f64?style=flat-square&amp;logo=espressif">
   <img alt="Flask and SQLite" src="https://img.shields.io/badge/Flask-SQLite-167694?style=flat-square&amp;logo=flask">
   <img alt="PyTorch and timm" src="https://img.shields.io/badge/PyTorch-timm-087f64?style=flat-square&amp;logo=pytorch">
@@ -30,6 +30,8 @@
 
 ## How it works
 
+[![Field sensors feed the ESP32, which controls the relay and pump. A local Flask server connects the dashboard to the controller over Wi-Fi.](docs/images/system-architecture.svg)](docs/images/system-architecture.svg)
+
 | Where it runs | What it does |
 | --- | --- |
 | **ESP32** · Arduino + Edge Impulse | Calculates a watering score from soil moisture relative to the crop, temperature and humidity. The firmware checks the tank, rain, faults and timing before switching the relay. |
@@ -37,7 +39,7 @@
 | **Optional services** · PyTorch + Telegram | Classifies leaf photos on the server. Telegram can show readings, send alerts and request pump actions. Leaf predictions never switch the pump. |
 
 <details>
-<summary><strong>View the system diagram and control flow</strong></summary>
+<summary><strong>Original project diagrams and wiring</strong></summary>
 
 ![System architecture showing the field sensors, ESP32, pump, dashboard, Telegram and plant classifier](docs/images/smart-irrigation-architecture.png)
 
@@ -47,9 +49,9 @@
 
 ## Try the dashboard
 
-[![Smart Irrigation dashboard with simulated cotton readings, pump state, tank level and a 24-hour soil moisture chart](docs/images/dashboard-overview.png)](docs/gallery.md)
+[![Animated tour of the dashboard, watering model, water tank, tank planning and sensor history](docs/images/dashboard-tour.gif)](docs/gallery.md)
 
-<p align="center"><em>Dashboard preview with simulated readings. The dips and rises show a day of drying and watering.</em></p>
+<p align="center"><em>Dashboard walkthrough · 16 seconds · Simulated readings</em> &nbsp; · &nbsp; <a href="docs/images/dashboard-overview.png">Still image</a></p>
 
 Use the included simulator to explore the dashboard without a board, pump or leaf model. Use **PowerShell** with Git and Python installed. If you already have a checkout, open its root and skip the first two commands. The demo uses a separate database and temporary credentials.
 
@@ -147,6 +149,10 @@ Set `LAT` and `LON` to change the Open-Meteo location from Yelahanka. Forecasts 
 
 ## Model results
 
+**[Explore the interactive charts →](https://afnanjhadwale.github.io/Major_project/)**
+
+Filter the watering decisions by actual need, or switch between leaf datasets to compare the two models. For offline use, open [docs/index.html](docs/index.html) in a browser after cloning.
+
 The project team reported these test results in Chapter 8 of its 2026–27 report and its Phase II presentation. The figures below come from that evaluation. This repository contains inference code and model exports, without the training datasets.
 
 | Test | Original | Domain-adapted |
@@ -171,6 +177,12 @@ The **INT8 irrigation classifier** got **97 of 100** decisions right. It identif
 | Firmware and peripherals | [ESP32 sketch](pump_controller/pump_controller.ino) · [Network](pump_controller/net_link.h) · [Display](pump_controller/oled.h) · [Audio](pump_controller/speaker.h) |
 | Dashboard and API | [Flask server](app.py) · [Web interface](templates/index.html) · [Device simulator](sim_device.py) |
 | Integrations | [Leaf classification](disease.py) · [Telegram bot](telegram_bot.py) |
+
+### Run the tests
+
+With the base dependencies installed, run `python -m unittest discover -s tests -v` using the virtual environment. The suite uses temporary databases, simulated readings and the bundled model archives. It needs no board, Telegram credentials or PyTorch installation.
+
+[GitHub Actions](https://github.com/afnanjhadwale/Major_project/actions/workflows/tests.yml) runs the tests on Python 3.12 and 3.14 for pull requests and pushes to `main`.
 
 To contribute, describe the change and how you tested it. For controller changes, include the board and model version and identify any tests that used simulated data. Keep private configuration and sensor history out of pull requests.
 
