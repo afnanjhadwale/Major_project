@@ -38,7 +38,7 @@
 
 | Where it runs | What it does |
 | --- | --- |
-| **ESP32** · Arduino + Edge Impulse | Calculates a watering score from soil moisture relative to the crop, temperature and humidity. The firmware checks the tank, rain, faults and timing before switching the relay. |
+| **ESP32** · Arduino + Edge Impulse | Calculates a watering score from soil moisture relative to the crop, temperature and humidity. Automatic starts depend on tank level, rain, faults and timing. A rain sensor reading of 30% wetness or more blocks or stops automatic watering. A timed manual run bypasses the model and rain checks while retaining tank and fault protection. |
 | **Local server** · Flask + SQLite | Logs sensor history, queues commands, checks schedules and estimates water use. Set a target in **Tank Planning** to space out automatic watering. |
 | **Optional services** · PyTorch + Telegram | Classifies leaf photos on the server. Telegram can show readings, send alerts and request pump actions. Leaf predictions never switch the pump. |
 
